@@ -33,7 +33,7 @@ export default function App() {
     try {
       const form = new FormData();
       form.append('file', file);
-      const res = await fetch('/api/documents/upload', { method: 'POST', body: form });
+      const res = await fetch('https://docchatbotapi.onrender.com/api/documents/upload', { method: 'POST', body: form });
       const body = res.ok ? await res.json() : null;
       if (!res.ok) throw new Error(await res.text?.() || 'Upload failed');
       setMessages(m => [...m, { role: 'system', text: `Uploaded "${body.documentName}" (${body.chunkCount} chunks).` }]);
@@ -47,7 +47,7 @@ export default function App() {
   }
 
   async function handleDelete(name) {
-    await fetch(`/api/documents/${encodeURIComponent(name)}`, { method: 'DELETE' });
+    await fetch(`https://docchatbotapi.onrender.com/api/documents/${encodeURIComponent(name)}`, { method: 'DELETE' });
     await loadDocuments();
   }
 
@@ -60,7 +60,7 @@ export default function App() {
     setMessages(m => [...m, { role: 'user', text: q }]);
     setLoading(true);
     try {
-      const res = await fetch('/api/chat', {
+      const res = await fetch('https://docchatbotapi.onrender.com/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: q }),
